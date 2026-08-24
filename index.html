@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IR-QA | Knowledge Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         TOP NAVBAR
+    ====================================================== -->
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                IR
+            </div>
+
+            <div class="brand-text">
+                <h2>IR-QA</h2>
+                <span>Knowledge Assistant</span>
+            </div>
+
+        </div>
+
+        <div class="engine-status">
+            <span class="status-dot"></span>
+            IR ENGINE ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+    <main class="main-container">
+
+        <!-- LANDING / SEARCH SECTION -->
+        <section class="hero-section" id="heroSection">
+
+            <div class="hero-badge">
+                <span>✦</span>
+                INFORMATION RETRIEVAL SYSTEM
+            </div>
+
+            <h1>
+                Ask anything.
+                <span>Find the right answer.</span>
+            </h1>
+
+            <p class="hero-description">
+                Ask a question and our retrieval engine searches the
+                knowledge base to find the most relevant answer.
+            </p>
+
+
+            <!-- SEARCH BOX -->
+            <div class="search-wrapper">
+
+                <div class="search-icon">
+                    <svg width="22" height="22"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20L16.5 16.5"></path>
+                    </svg>
+                </div>
+
+                <input
+                    type="text"
+                    id="questionInput"
+                    placeholder="What would you like to know?"
+                    autocomplete="off"
+                >
+
+                <button id="searchButton" class="search-button">
+                    <span>Search</span>
+
+                    <svg width="20" height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2">
+                        <path d="M5 12h13"></path>
+                        <path d="M13 6l6 6-6 6"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+            <div class="search-hint">
+                ↵ Enter to search
+                <span>•</span>
+                TF-IDF + Cosine Similarity
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CHAT SECTION
+        ================================================== -->
+        <section class="chat-section hidden" id="chatSection">
+
+            <!-- CHAT HEADER -->
+            <div class="chat-header">
+
+                <div class="assistant-info">
+
+                    <div class="assistant-avatar">
+                        ✦
+                    </div>
+
+                    <div>
+                        <h3>IR-QA Assistant</h3>
+
+                        <div class="online-status">
+                            <span></span>
+                            Knowledge base online
+                        </div>
+                    </div>
+
+                </div>
+
+                <button id="clearChat" class="clear-button">
+                    Clear chat
+                </button>
+
+            </div>
+
+
+            <!-- SUGGESTIONS -->
+            <div class="suggestions">
+
+                <span>Try asking:</span>
+
+                <button class="suggestion">
+                    How can I track my order?
+                </button>
+
+                <button class="suggestion">
+                    How can I create an account?
+                </button>
+
+                <button class="suggestion">
+                    What payment methods do you accept?
+                </button>
+
+                <button class="suggestion">
+                    Can I return a product?
+                </button>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages are inserted here -->
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <div class="chat-input-area">
+
+                <div class="chat-input-wrapper">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Ask a question..."
+                        autocomplete="off"
+                    >
+
+                    <button id="sendButton" class="send-button">
+
+                        <svg width="20" height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+                            <path d="M22 2L11 13"></path>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     LOADING OVERLAY
+========================================================== -->
+<div class="loading-overlay hidden" id="loadingOverlay">
+
+    <div class="loader-card">
+
+        <div class="loader"></div>
+
+        <h3>Searching knowledge base</h3>
+
+        <p>
+            Finding the most relevant answer...
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
